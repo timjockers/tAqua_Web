@@ -1,0 +1,8 @@
+{
+    "name": "tAqua Irrigation Control",
+    "short_name": "tAqua",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#f0f8ff",
+    "theme_color": "#f0f8ff"
+}
