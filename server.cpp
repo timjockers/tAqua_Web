@@ -13,7 +13,7 @@ using json = nlohmann::json;
 
 using namespace std;
 
-static string read_html_file(const string& path) {
+static string read_file(const string& path) {
     ifstream file(path);
     if (!file.is_open()) {
         return "";
@@ -48,13 +48,24 @@ void HTTPServer::setupWebpage() {
     }
 
     svr.Get("/", [](const httplib::Request& req, httplib::Response& res) {
-        string html_content = read_html_file("index.html");
+        string html_content = read_file("index.html");
 
         if (!html_content.empty()) {
             res.set_content(html_content, "text/html");
         } else {
             res.status = 404;
             res.set_content("<h1>404 Not Found</h1>", "text/html");
+        }
+    });
+
+    svr.Get("/manifest.json", [](const httplib::Request& req, httplib::Response& res) {
+        string manifest = read_file("manifest.json");
+
+        if (!manifest.empty()) {
+            res.set_content(manifest, "application/manifest+json");
+        } else {
+            res.status = 404;
+            res.set_content("{\"error\":\"Manifest not found\"}", "application/json");
         }
     });
 }
