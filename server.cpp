@@ -400,6 +400,41 @@ void HTTPServer::setupRoutes() {
             return sink.write(sse_frame.data(), sse_frame.size());
         });
     });
+
+    svr.Get("/api/qc_states", [&](const httplib::Request& req, httplib::Response& res) {
+        const auto& states = configM->getQCStates();
+
+        string json_payload = "{\"qc_states\": " + to_string(static_cast<int>(states)) + "}";
+        
+        res.set_header("Access-Control-Allow-Origin", "*");
+        res.set_content(json_payload, "application/json");
+    });
+
+    svr.Post("/api/qc_states", [&](const httplib::Request& req, httplib::Response& res) {
+        try {
+            auto j = json::parse(req.body);
+            const uint8_t states = static_cast<uint8_t>(j.at("states").get<int>());
+            
+            configM->setQCStates(states);
+            if (configM->writeConfig())
+            {
+                res.status = 200;
+                res.set_content("Configuration updated successfully", "text/plain");
+                return;
+            }
+            else
+            {
+                cerr << "Error writing config file after setQCStates!" << endl;
+                res.status = 500;
+                res.set_content("Internal Server Error: Failed to save configuration", "text/plain");
+                return;
+            }
+        } catch (...) {
+            // Invalid JSON
+        }
+        res.status = 400;
+        res.set_content("Invalid JSON", "text/plain");
+    });
 }
 
 void HTTPServer::start(const string& host, int port) {
