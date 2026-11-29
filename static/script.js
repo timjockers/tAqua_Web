@@ -16,6 +16,13 @@ const scheduledPopup = document.querySelector('.scheduled-popup');
 scheduledPopup.querySelector('.popup-close-button').addEventListener('click', closeAllPopup);
 scheduledButton.addEventListener('click', function(event) { openPopup(scheduledPopup); });
 
+// QUICKCONTROL-POPUP
+const qcButton = document.querySelector('.quick-control-box');
+const qcPopup = document.querySelector('.quickcontrol-popup');
+
+qcPopup.querySelector('.popup-close-button').addEventListener('click', closeAllPopup);
+qcButton.addEventListener('click', function(event) { openPopup(qcPopup); });
+
 // QUEUED-POPUP
 const queuedButton = document.querySelector('.next-event-box.queued');
 const queuedPopup = document.querySelector('.queued-popup');
