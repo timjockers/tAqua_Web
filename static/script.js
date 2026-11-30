@@ -71,6 +71,19 @@ function updateLogContent() {
         });
 }
 
+// INITIAL SETTING MODE
+document.addEventListener('DOMContentLoaded', () => {
+    getJSON('/api/mode').then(conf => {
+        switch (conf['mode']) {
+            case 1:
+                openPopup(qcPopup);
+                break;
+            default:
+                // Standard, no special mode active
+        }
+    });
+});
+
 // RELAIS-CONFIGURATION
 function loadConfig() {
     getJSON('/api/relayConfig').then(conf => {
