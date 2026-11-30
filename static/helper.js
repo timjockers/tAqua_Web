@@ -44,6 +44,10 @@ function writeJSON(path, data) {
 function openPopup(p) {
     overlay.classList.remove('overlay-hidden');
     p.classList.remove('popup-hidden');
+
+    if (p.classList.contains("quickcontrol-popup")) {
+        
+    }
 }
 
 function closeAllPopup() {
