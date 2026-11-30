@@ -6,3 +6,76 @@
     max-width: 800px;
     max-height: 450px;
 }
+
+.wait {
+    color: #1971c2;
+}
+
+.wait-spinner {
+    display: block;
+    width: 64px;
+    height: 64px;
+}
+
+.wait-spinner-track,
+.wait-spinner-ring {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+}
+
+.wait-spinner-track {
+    opacity: 0.2;
+}
+
+.wait-spinner-ring {
+    stroke-dasharray: 100 45;
+    stroke-linecap: round;
+    transform-box: view-box;
+    transform-origin: center;
+    animation: wait-spin 1.2s linear infinite;
+}
+
+.wait-spinner-drop {
+    fill: currentColor;
+    animation: wait-drop 1s ease-in infinite;
+}
+
+@keyframes wait-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes wait-drop {
+    0%, 4% {
+        opacity: 0;
+        transform: translateY(-42px);
+    }
+
+    8% {
+        opacity: 1;
+        transform: translateY(-42px);
+    }
+
+    84.8% {
+        opacity: 1;
+        transform: translateY(58px);
+    }
+
+    92%, 100% {
+        opacity: 0;
+        transform: translateY(58px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wait-spinner-ring,
+    .wait-spinner-drop {
+        animation: none;
+    }
+
+    .wait-spinner-drop {
+        opacity: 0;
+    }
+}
