@@ -346,8 +346,19 @@
                         <h2>Quick Control</h2>
                     </div>
                     <div class="popup-content">
-                        <div class="wait hidden">
-
+                        <div class="wait hidden" role="status" aria-label="Wird geladen">
+                            <svg class="wait-spinner" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+                                <defs>
+                                    <clipPath id="wait-spinner-clip" clipPathUnits="userSpaceOnUse">
+                                        <circle cx="32" cy="32" r="21.5" />
+                                    </clipPath>
+                                </defs>
+                                <circle class="wait-spinner-track" cx="32" cy="32" r="23" />
+                                <circle class="wait-spinner-ring" cx="32" cy="32" r="23" />
+                                <g clip-path="url(#wait-spinner-clip)">
+                                    <path class="wait-spinner-drop" d="M32 8C28 14 24 18 24 22a8 8 0 0 0 16 0c0-4-4-8-8-14Z" />
+                                </g>
+                            </svg>
                         </div>
                         <div class="popup-card">
                             <h2>Manual relay control</h2>
