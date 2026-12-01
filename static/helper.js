@@ -41,13 +41,30 @@ function writeJSON(path, data) {
 
 
 // POPUP
-function openPopup(p) {
+async function openPopup(p) {
     overlay.classList.remove('overlay-hidden');
     p.classList.remove('popup-hidden');
 
     switch (true) {
         case p.classList.contains("quickcontrol-popup"):
             // The opened popup is the quick control popup
+            const wait = p.querySelector('.wait');
+            const card = p.querySelector('.popup-card');
+
+            wait.classList.remove('hidden');
+            card.classList.add('hidden');
+
+            try {
+                await writeJSON("/api/mode", { mode: 1 });
+            } catch (error) {
+                console.error('Error setting quickcontrol mode: ', error);
+                closeAllPopup();
+                break;
+            }
+
+            wait.classList.add('hidden');
+            card.classList.remove('hidden');
+
             break;
         default:
             // No special handling for this popup
