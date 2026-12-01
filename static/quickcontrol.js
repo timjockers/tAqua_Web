@@ -10,9 +10,11 @@ document.querySelectorAll('.qc-button').forEach(btn => {
         let s = "0";
         if (currentState === "0") {
             btn.setAttribute('data-state', "1");
+            btn.setAttribute('aria-pressed', "true");
             s = "1";
         } else {
             btn.setAttribute('data-state', "0");
+            btn.setAttribute('aria-pressed', "false");
         }
 
         await sendQCStates();
