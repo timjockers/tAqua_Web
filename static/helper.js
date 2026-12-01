@@ -45,8 +45,13 @@ function openPopup(p) {
     overlay.classList.remove('overlay-hidden');
     p.classList.remove('popup-hidden');
 
-    if (p.classList.contains("quickcontrol-popup")) {
-        
+    switch (true) {
+        case p.classList.contains("quickcontrol-popup"):
+            // The opened popup is the quick control popup
+            break;
+        default:
+            // No special handling for this popup
+            break;
     }
 }
 
