@@ -72,7 +72,17 @@ async function openPopup(p) {
     }
 }
 
-function closeAllPopup() {
+async function closeAllPopup() {
+    getJSON('/api/mode').then(m => {
+        if (m["mode"] > 0) {
+            try {
+                writeJSON("/api/mode", { mode: 0 });
+            } catch (error) {
+                console.error('Error setting default mode: ', error);
+            }
+        }
+    });
+
     overlay.classList.add('overlay-hidden');
     document.querySelectorAll('.tpopup').forEach(p => {
         p.classList.add('popup-hidden');
