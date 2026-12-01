@@ -12,7 +12,7 @@ document.querySelectorAll('.qc-button').forEach(btn => {
             btn.setAttribute('data-state', "1");
             s = "1";
         } else {
-            valve.setAttribute('data-state', "0");
+            btn.setAttribute('data-state', "0");
         }
 
         await sendQCStates();
