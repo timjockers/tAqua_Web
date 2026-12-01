@@ -58,3 +58,9 @@
     opacity: 1;
     transform: scale(1);
 }
+
+@media (max-width: 600px) {
+    .settings-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
