@@ -1,3 +1,16 @@
+async function readSetQCStates() {
+    getJSON('/api/qc_states').then(states => {
+        const mask = Number(states["states"]);
+
+        document.querySelectorAll('.qc-button').forEach(btn => {
+            const id = Number(btn.getAttribute('data-id'));
+            const isSet = (mask & (1 << id)) !== 0;
+            btn.setAttribute('data-state', isSet ? "1" : "0");
+            btn.setAttribute('aria-pressed', isSet ? "true" : "false");
+        });
+    });
+}
+
 async function sendQCStates() {
     let mask = 0;
     document.querySelectorAll('.qc-button').forEach(btn => {
