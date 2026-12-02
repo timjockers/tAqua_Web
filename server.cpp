@@ -415,7 +415,7 @@ void HTTPServer::setupRoutes() {
     svr.Get("/api/qc_states", [&](const httplib::Request& req, httplib::Response& res) {
         const auto& states = configM->getQCStates();
 
-        string json_payload = "{\"qc_states\": " + to_string(static_cast<int>(states)) + "}";
+        string json_payload = "{\"states\": " + to_string(static_cast<int>(states)) + "}";
         
         res.set_header("Access-Control-Allow-Origin", "*");
         res.set_content(json_payload, "application/json");
