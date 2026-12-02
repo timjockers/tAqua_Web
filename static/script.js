@@ -76,8 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
     getJSON('/api/mode').then(conf => {
         switch (conf['mode']) {
             case 1:
-                openPopup(qcPopup);
-                readSetQCStates();
+                openPopup(qcPopup, true);
                 break;
             default:
                 // Standard, no special mode active
