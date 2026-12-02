@@ -1,9 +1,11 @@
 async function sendQCStates() {
-    const states = [];
+    let mask = 0;
     document.querySelectorAll('.qc-button').forEach(btn => {
-        states.push(btn.getAttribute('data-state'));
+        if (btn.getAttribute('data-state') === "1") {
+            mask |= 1 << Number(btn.getAttribute('data-id'));
+        }
     });
-    console.log(states);
+    console.log(`0b${mask.toString(2).padStart(8, '0')}`, mask);
 }
 
 
