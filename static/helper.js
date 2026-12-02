@@ -41,7 +41,7 @@ function writeJSON(path, data) {
 
 
 // POPUP
-async function openPopup(p) {
+async function openPopup(p, resumeQuickControl = false) {
     overlay.classList.remove('overlay-hidden');
     p.classList.remove('popup-hidden');
 
@@ -55,9 +55,14 @@ async function openPopup(p) {
             card.classList.add('hidden');
 
             try {
-                await writeJSON("/api/mode", { mode: 1 });
+                if (resumeQuickControl) {
+                    await loadQCStates();
+                } else {
+                    await writeJSON("/api/mode", { mode: 1 });
+                    await initializeQCStates();
+                }
             } catch (error) {
-                console.error('Error setting quickcontrol mode: ', error);
+                console.error('Error initializing quick control: ', error);
                 closeAllPopup();
                 break;
             }
