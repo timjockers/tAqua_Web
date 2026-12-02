@@ -73,13 +73,26 @@ async function openPopup(p) {
 }
 
 async function closeAllPopup() {
-    getJSON('/api/mode').then(m => {
-        if (m["mode"] > 0) {
-            try {
-                writeJSON("/api/mode", { mode: 0 });
-            } catch (error) {
-                console.error('Error setting default mode: ', error);
-            }
+    getJSON('/api/mode').then(mode => {
+        const m = mode["mode"];
+
+        switch (m) {
+            case 1:
+                try {
+                    writeJSON("/api/qc_states", { states: 0 });
+                } catch (error) {
+                    console.error('Error turning all relays off: ', error);
+                }
+
+                try {
+                    writeJSON("/api/mode", { mode: 0 });
+                } catch (error) {
+                    console.error('Error setting default mode: ', error);
+                }
+                break;
+            default:
+                // No special handling for this popup without special mode
+                break;
         }
     });
 
