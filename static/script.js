@@ -77,6 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
         switch (conf['mode']) {
             case 1:
                 openPopup(qcPopup);
+                readSetQCStates();
                 break;
             default:
                 // Standard, no special mode active
