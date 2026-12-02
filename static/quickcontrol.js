@@ -1,5 +1,9 @@
 async function sendQCStates() {
-
+    const states = [];
+    document.querySelectorAll('.qc-button').forEach(btn => {
+        states.push(btn.getAttribute('data-state'));
+    });
+    console.log(states);
 }
 
 
