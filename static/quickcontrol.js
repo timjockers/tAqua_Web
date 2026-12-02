@@ -5,7 +5,18 @@ async function sendQCStates() {
             mask |= 1 << Number(btn.getAttribute('data-id'));
         }
     });
-    console.log(`0b${mask.toString(2).padStart(8, '0')}`, mask);
+
+    const wait = document.querySelector('.quickcontrol-popup').querySelector('.wait');
+
+    wait.classList.remove('hidden');
+
+    try {
+        await writeJSON("/api/qc_states", { states: mask });
+    } catch (error) {
+        console.error('Error writing quickcontrol states: ', error);
+    }
+
+    wait.classList.add('hidden');
 }
 
 
