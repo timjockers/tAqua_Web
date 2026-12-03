@@ -82,11 +82,20 @@
 
 /* QC VALVE NUMBER CONTAINER */
 .qc-valve-number-container {
-    height: 30px;
+    position: relative;
+    height: 50px;
     
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.qc-valve-number-container > .image-container {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    height: 50%;
+    aspect-ratio: 1/1;
 }
 
 
