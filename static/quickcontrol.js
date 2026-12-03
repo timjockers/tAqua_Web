@@ -1,5 +1,29 @@
+function updateQCImages(relayConfigs) {
+    const imageSources = {
+        0: 'img/no_valve.svg',
+        1: 'img/magnetic_valve.svg',
+        2: 'img/permanent_power.svg'
+    };
+
+    document.querySelectorAll('.qc-valve-number-container .image-container').forEach((container, id) => {
+        const config = Number(relayConfigs[id]);
+        const src = imageSources[config];
+
+        if (!src) {
+            container.replaceChildren();
+            return;
+        }
+
+        const image = document.createElement('img');
+        image.src = src;
+        image.alt = ['No valve', 'Magnetic valve', 'Permanent power'][config];
+        container.replaceChildren(image);
+    });
+}
+
 async function initializeQCStates() {
     const relayConfigs = await getJSON('/api/relayConfig');
+    updateQCImages(relayConfigs);
     let mask = 0;
 
     document.querySelectorAll('.qc-button').forEach(btn => {
