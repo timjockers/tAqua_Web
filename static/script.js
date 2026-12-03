@@ -91,6 +91,7 @@ function loadConfig() {
         for (let v = 0; v < 8; v++) {
             valveBtns.item(v).dataset.state = conf[v];
         }
+        updateQCImages(conf);
     });
 }
 loadConfig();
@@ -113,6 +114,7 @@ document.querySelectorAll('.settings-valve').forEach(valve => {
         try {
             await writeJSON("/api/relayConfig", "{\"id\": " + valve.getAttribute('data-id') + ", \"status\": " + s + "}");
             hideStatusPopup();
+            updateQCImages(await getJSON('/api/relayConfig'));
         } catch (error) {
             console.error('Error saving relay configuration: ', error);
         }
