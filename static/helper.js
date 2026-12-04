@@ -78,28 +78,17 @@ async function openPopup(p, resumeQuickControl = false) {
 }
 
 async function closeAllPopup() {
-    getJSON('/api/mode').then(mode => {
-        const m = mode["mode"];
+    try {
+        const mode = await getJSON('/api/mode');
 
-        switch (m) {
-            case 1:
-                try {
-                    writeJSON("/api/qc_states", { states: 0 });
-                } catch (error) {
-                    console.error('Error turning all relays off: ', error);
-                }
-
-                try {
-                    writeJSON("/api/mode", { mode: 0 });
-                } catch (error) {
-                    console.error('Error setting default mode: ', error);
-                }
-                break;
-            default:
-                // No special handling for this popup without special mode
-                break;
+        if (mode["mode"] === 1) {
+            await writeJSON("/api/qc_states", { states: 0 });
+            await writeJSON("/api/mode", { mode: 0 });
         }
-    });
+    } catch (error) {
+        console.error('Error closing popup: ', error);
+        return;
+    }
 
     overlay.classList.add('overlay-hidden');
     document.querySelectorAll('.tpopup').forEach(p => {
