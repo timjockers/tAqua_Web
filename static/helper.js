@@ -82,8 +82,19 @@ async function closeAllPopup() {
         const mode = await getJSON('/api/mode');
 
         if (mode["mode"] === 1) {
+            const p = document.querySelector('.quickcontrol-popup');
+            const wait = p.querySelector('.wait');
+            const card = p.querySelector('.popup-card');
+
+            wait.classList.remove('hidden');
+            card.classList.add('hidden');
+
             await writeJSON("/api/qc_states", { states: 0 });
+            await new Promise(resolve => setTimeout(resolve, 250));
             await writeJSON("/api/mode", { mode: 0 });
+
+            wait.classList.add('hidden');
+            card.classList.remove('hidden');
         }
     } catch (error) {
         console.error('Error closing popup: ', error);
